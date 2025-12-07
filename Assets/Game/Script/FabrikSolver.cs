@@ -198,24 +198,24 @@ public class FabrikSolver : MonoBehaviour
         Vector3 idealPos = legIKTarget.position;
         targetLocation = idealPos;
 
-
+        // Calculate move input based on spider movement
         Vector2 spiderMoveInput = spiderMovement.GetMoveInput();
         Vector3 moveInput = (spiderBody.forward * spiderMoveInput.y + spiderBody.right * spiderMoveInput.x) * spiderMovement.legRaycastMoveMult;
 
+        // Get Ray Origin
         Vector3 rayOrigin = legHome.position + moveInput; //  legHome.position + (currentVelocity * stepPredicFactor).normalized;
         rayOrigin.y += 1f;
 
+
         Vector3 nextPosition = ((rayOrigin + currentVelocity) - rayOrigin).normalized;
         nextPosition.y = 0;
-
         Vector3 rayDirection = (-legHome.up + nextPosition * stepPredicFactor).normalized;
-
         if (currentVelocity.magnitude > minSpeedPredict)
         {
             rayDirection = (-legHome.up + nextPosition * stepPredicFactor).normalized;
         }
 
-        // a
+        // Raycast Direction
         rayDirection = -legHome.up;
         secondRayDirection = Vector3.Cross(rayDirection, spiderBody.forward).normalized;
 
@@ -228,7 +228,8 @@ public class FabrikSolver : MonoBehaviour
             idealPos = hit.point;
         }*/
 
-            float dist = Vector3.Distance(legIKTarget.position, idealPos);
+
+        float dist = Vector3.Distance(legIKTarget.position, idealPos);
 
         if (dist > maxStepDistance)
         {
@@ -236,14 +237,12 @@ public class FabrikSolver : MonoBehaviour
             targetLocation = idealPos;
             return true;
         }
-
         if (stepTimer >= stepFrequency && dist > minStepDistance)
         {
             stepTimer = 0f;
             targetLocation = idealPos;
             return true;
         }
-
         return false;
     }
 

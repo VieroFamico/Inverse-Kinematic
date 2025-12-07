@@ -52,7 +52,7 @@ public class TentacleIK : MonoBehaviour
 
     private void OnValidate()
     {
-        // Safety check: ensure the object is fully initialized before running game logic
+        // Safety check to make sure the object is fully initialized
         if (_initialized)
         {
             InitializeSegments();
